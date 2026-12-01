@@ -9,7 +9,7 @@ extern WriteFile
 global Day1p1
 
 section .data
-	filePath db "Inputs\Day1\input1.txt", 0
+	filePath db "..\Inputs\Day1\input1.txt", 0
 	bytesToRead equ 3
 
 section .bss
