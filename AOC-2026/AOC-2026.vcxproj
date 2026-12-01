@@ -141,6 +141,7 @@
     <ClCompile Include="AOC-2026.c" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Day1p1.asm" />
     <None Include="HelloWorld.asm">
       <FileType>Document</FileType>
     </None>
