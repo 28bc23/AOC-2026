@@ -1,0 +1,19 @@
+<!-- Mělo by to kompilovat asm souory pomocí nasm, trust u gemini -->
+
+<Project>
+	<Target Name="CollectNasmFiles">
+		<ItemGroup>
+			<NasmFiles Include="@(None)" Condition="'%(None.Extension)' == '.asm'" />
+			<Link Include="@(NasmFiles->'$(IntDir)%(Filename).obj')" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="CompileNASM"
+			BeforeTargets="Link"
+			DependsOnTargets="CollectNasmFiles"
+			Inputs="@(NasmFiles)"
+			Outputs="@(NasmFiles->'$(IntDir)%(Filename).obj')">
+		<Message Importance="High" Text="NASM: %(NasmFiles.Filename).asm" Condition="'@(NasmFiles)' != ''" />
+		<Exec Command="nasm -f win64 &quot;%(NasmFiles.FullPath)&quot; -o &quot;$(IntDir)%(NasmFiles.Filename).obj&quot;" Condition="'@(NasmFiles)' != ''" />
+	</Target>
+</Project>

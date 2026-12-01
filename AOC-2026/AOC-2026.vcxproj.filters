@@ -20,8 +20,8 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="HelloWorld.asm">
+    <None Include="HelloWorld.asm">
       <Filter>Zdrojové soubory</Filter>
-    </CustomBuild>
+    </None>
   </ItemGroup>
 </Project>
