@@ -15,8 +15,13 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="AOC-2026.cpp">
+    <ClCompile Include="AOC-2026.c">
       <Filter>Zdrojové soubory</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="HelloWorld.asm">
+      <Filter>Zdrojové soubory</Filter>
+    </CustomBuild>
   </ItemGroup>
 </Project>
