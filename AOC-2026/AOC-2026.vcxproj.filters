@@ -29,5 +29,11 @@
     <None Include="PrintText.asm">
       <Filter>Zdrojové soubory</Filter>
     </None>
+    <None Include="NumAscii.asm">
+      <Filter>Zdrojové soubory</Filter>
+    </None>
+    <None Include="Day1p2.asm">
+      <Filter>Zdrojové soubory</Filter>
+    </None>
   </ItemGroup>
 </Project>
