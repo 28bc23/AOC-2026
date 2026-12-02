@@ -142,9 +142,11 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Day1p1.asm" />
+    <None Include="Day1p2.asm" />
     <None Include="HelloWorld.asm">
       <FileType>Document</FileType>
     </None>
+    <None Include="NumAscii.asm" />
     <None Include="PrintText.asm" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
