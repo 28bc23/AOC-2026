@@ -145,6 +145,7 @@
     <None Include="HelloWorld.asm">
       <FileType>Document</FileType>
     </None>
+    <None Include="PrintText.asm" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />

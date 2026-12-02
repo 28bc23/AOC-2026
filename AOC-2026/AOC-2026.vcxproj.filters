@@ -26,5 +26,8 @@
     <None Include="Day1p1.asm">
       <Filter>Zdrojové soubory</Filter>
     </None>
+    <None Include="PrintText.asm">
+      <Filter>Zdrojové soubory</Filter>
+    </None>
   </ItemGroup>
 </Project>
