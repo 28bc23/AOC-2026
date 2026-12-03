@@ -32,7 +32,7 @@ Day2p1:
 	sub rsp, 40
 
 	; OpenFile call - getting file handle
-	lea rcx, [rel filePath]
+	; lea rcx, [rel filePath]
 	lea rdx, [rel ofstruct]
 	xor r8,r8
 	call OpenFile
@@ -110,6 +110,8 @@ goal:
 
 	mov rcx, [rel fileHandle]
 	call CloseHandle
+
+
 
 	add rsp,40 
 	ret

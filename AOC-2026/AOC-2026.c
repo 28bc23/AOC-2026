@@ -17,8 +17,9 @@ int main()
 	printf("DAY 1 - part 2\n");
 	Day1p2();
 
+	const char* filePath = "..\\Inputs\\Day2\\input1.txt";
 	printf("DAY 2 - part 1\n");
-	Day2p1();
+	Day2p1(filePath);
 	printf("DAY 2 - part 2\n");
 	Day2p2();
 
