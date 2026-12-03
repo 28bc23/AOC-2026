@@ -1,6 +1,13 @@
 # Advent of Code 2026 – Dokumentace
 ## Obsah
-[Orientace v souborech](#orientace-v-souborech)
+- [Orientace v souborech](#orientace-v-souborech)
+- [Den 1](#den-1)
+  - [Princip řešení](#princip-řešení)
+  - [Ukázka kódu](#ukázka-kódu)
+- [Den 2](#den-2)
+  - [Princip řešení](#princip-řešení-1)
+  - [Ukázka kódu](#ukázka-kódu-1)
+  
 ## Orientace v souborech
 <table>
   <tr>
@@ -24,3 +31,47 @@ Kód pro jednotlivé dny je ve složkách /AOC-2026/src/days/dayX/. Jejich náze
 Ve složce /AOC-2026/src/utils/ je poté kód, který není specifický pro konkrétní den, jako například PrintText.asm, který slouží pro vypisování do konzole.
 
 Data pro jednotlivé úlohy jsou poté v /Inputs/ [Obrázek 1](#fig-hiearRootFolder), kde jsou také roztříděny podle dnů do /Inputs/DayX/. Inputy jsou pojmenovány inputX.[přípona], přičemž číslo 1 se může vztahovat i pro ostatní části úlohy, pokud se input pro ně neměnil.
+
+
+
+## Den 1
+Úloha spočívala v najití třech nejčastěji nebo nejméně opakovaných trojčlenných ID. Řešením pak byl součin těch tří ID.
+
+### Část 1
+Najít první tři nejčastěji opakovaná ID a vypočítat jejich součin.
+
+#### Princip řešení
+Jelikož všechna ID jsou všechna stejně dlouhá prošel jsem soubor po 4 bajtech (bajt pro každý charakter, 3 pro ID a jeden pro charakter nového řádku).
+
+ID jsem poté ukládal na heap alokovanou na dvojnásobek velikosti inputu + 8 bajtů navíc pro detekci konce. Heap jsem si rozdělil na řádky po 8 bajtech, přičemž v prvních čtyřech bylo zapsáno ID pro identifikaci a zbylé 4 bajty pro počet kolikrát se dané ID objevilo.
+
+Po zapsání všech ID a jejich poštu kolikrát se každé objevilo jsem prošel heap od začátku mé struktury a porovnával které ID se objevili nejvíc krát.
+
+Častost nalezených ID jsem poté vynásobil mezi sebou a výsledek pomocí NumToAscii funkce ze souboru NumAscii.asm a převedl na ascii charaktery, které jsem poté vypsal pomocí funkce PrintText z PrintText.asm
+
+#### Ukázka kódu
+
+<table>
+  <tr>
+    <td align="center" id="fig-Day1p1">
+      <img src="Images/Day1p1Showcase.png" alt="Obrázek 3 - Hledání nejvíce opakovaných ID" width="600" /><br />
+      <i>Obrázek 3 - Hledání nejvíce opakovaných ID</i>
+    </td>
+  </tr>
+</table>
+
+### Část 2
+Najít první tři nejméně opakovaná ID a vypočítat jejich součin.
+
+#### Princip řešení
+Vzal jsem řešení z Část 1 a jen jsem prakticky zaměnil porovnání větší než za menší než.
+
+#### Ukázka kódu
+<table>
+  <tr>
+    <td align="center" id="fig-Day1p2">
+      <img src="Images/Day1p2Showcase.png" alt="Obrázek 4 - Ukázka největší změny oproti Část 1" width="600" /><br />
+      <i>Obrázek 4 - Ukázka největší změny oproti <a href="#den-1">Část 1</a></i>
+    </td>
+  </tr>
+</table>
