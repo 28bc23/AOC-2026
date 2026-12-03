@@ -4,6 +4,7 @@ extern void Day1p1();
 extern void Day1p2();
 
 extern void Day2p1();
+extern void Day2p2();
 
 #include <stdio.h>
 
@@ -18,6 +19,8 @@ int main()
 
 	printf("DAY 2 - part 1\n");
 	Day2p1();
+	printf("DAY 2 - part 2\n");
+	Day2p2();
 
 	return 0;
 }
