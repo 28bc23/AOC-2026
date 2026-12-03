@@ -2,11 +2,12 @@
 ## Obsah
 - [Orientace v souborech](#orientace-v-souborech)
 - [Den 1](#den-1)
-  - [Princip řešení](#princip-řešení)
-  - [Ukázka kódu](#ukázka-kódu)
-- [Den 2](#den-2)
-  - [Princip řešení](#princip-řešení-1)
-  - [Ukázka kódu](#ukázka-kódu-1)
+  - [Část 1](#část-1)
+    - [Princip řešení](#princip-řešení)
+    - [Ukázka kódu](#ukázka-kódu)
+  - [Část 2](#část-2)
+    - [Princip řešení](#princip-řešení-1)
+    - [Ukázka kódu](#ukázka-kódu-1)
   
 ## Orientace v souborech
 <table>
