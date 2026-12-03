@@ -103,5 +103,13 @@ goal:
 	mov rdx, 1
 	call PrintText
 
+	mov rcx, [rel heapHandle]
+	xor rdx,rdx
+	mov r8, [rel heapPointer]
+	call HeapFree
+
+	mov rcx, [rel fileHandle]
+	call CloseHandle
+
 	add rsp,40 
 	ret
