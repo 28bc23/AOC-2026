@@ -1,5 +1,4 @@
 extern PrintText
-extern AsciiToNum
 extern NumToAscii
 
 extern OpenFile
@@ -15,6 +14,9 @@ global Day2p1
 
 section .data
 	filePath db "..\Inputs\Day2\input1.txt", 0
+	waypoints db "roygbv"
+	endWaypoint equ 'v'
+	newLine db 10
 
 section .bss
 	ofstruct resb 136
@@ -60,5 +62,46 @@ Day2p1:
 	mov qword [rsp + 32], 0
 	call ReadFile
 
-	add rsp, 40
+	lea r8, [rel waypoints] ; Current pos in waypoints
+	xor r10, r10 ; moves counter
+
+	mov r9, [rel heapPointer] ; waypoint goal pointer
+
+shift:
+	inc r8
+	inc r10
+
+	mov cl, [r8]
+	cmp cl,[r9]
+	je goal
+
+rotationCheck:
+	cmp cl,endWaypoint
+	jne shift
+
+	lea r8, [rel waypoints - 1] ; decreasing by 1 bc we want to go on the first and on the start of shift we instantly increase r8 by 1 so if we wont decrease it, it will skip first byte
+	jmp shift
+
+goal:
+	inc r9
+
+	mov r11, [rel heapPointer]
+	add r11, [rel fileSize]
+
+	cmp r9,r11
+	jb rotationCheck
+
+	; Convert counter to ascii
+	mov rcx,r10
+	call NumToAscii
+
+	; Print counter
+	mov rcx, rax
+	call PrintText
+
+	mov rcx, newLine
+	mov rdx, 1
+	call PrintText
+
+	add rsp,40 
 	ret
