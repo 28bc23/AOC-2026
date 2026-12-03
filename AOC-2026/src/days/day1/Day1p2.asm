@@ -19,6 +19,7 @@ section .data
 	bytesToRead equ 4
 	commonIdsMsg db "most least IDs",10
 	commonIdsMsgLen equ $-commonIdsMsg
+	newLine db 10
 
 section .bss
 	ofstruct resb 136 ; ofstruct structure
@@ -228,6 +229,10 @@ FindBiggestEnd:
 
 	; Print multiplication
 	mov rcx, rax
+	call PrintText
+
+	mov rcx, newLine
+	mov rdx, 1
 	call PrintText
 
 	mov rcx, [rel heapHandle]

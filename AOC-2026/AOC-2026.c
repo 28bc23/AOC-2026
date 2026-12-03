@@ -5,13 +5,18 @@ extern void Day1p2();
 
 extern void Day2p1();
 
+#include <stdio.h>
+
 int main()
 {
 	helloWorld();
 
+	printf("DAY 1 - part 1\n");
 	Day1p1();
+	printf("DAY 1 - part 2\n");
 	Day1p2();
 
+	printf("DAY 2 - part 1\n");
 	Day2p1();
 
 	return 0;
