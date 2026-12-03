@@ -144,6 +144,7 @@
     <None Include="src\days\day1\Day1p1.asm" />
     <None Include="src\days\day1\Day1p2.asm" />
     <None Include="src\days\day2\Day2p1.asm" />
+    <None Include="src\days\day2\Day2p2.asm" />
     <None Include="src\utils\HelloWorld.asm" />
     <None Include="src\utils\NumAscii.asm" />
     <None Include="src\utils\PrintText.asm" />
