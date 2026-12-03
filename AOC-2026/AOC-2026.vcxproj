@@ -141,13 +141,11 @@
     <ClCompile Include="AOC-2026.c" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Day1p1.asm" />
-    <None Include="Day1p2.asm" />
-    <None Include="HelloWorld.asm">
-      <FileType>Document</FileType>
-    </None>
-    <None Include="NumAscii.asm" />
-    <None Include="PrintText.asm" />
+    <None Include="src\days\day1\Day1p1.asm" />
+    <None Include="src\days\day1\Day1p2.asm" />
+    <None Include="src\utils\HelloWorld.asm" />
+    <None Include="src\utils\NumAscii.asm" />
+    <None Include="src\utils\PrintText.asm" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />
