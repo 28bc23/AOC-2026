@@ -14,7 +14,6 @@
     - [Ukázka kódu](#ukázka-kódu-2)
   - [Část 2](#část-2-1)
     - [Princip řešení](#princip-řešení-3)
-    - [Ukázka kódu](#ukázka-kódu-3)
   
 ## Orientace v souborech
 <table>
