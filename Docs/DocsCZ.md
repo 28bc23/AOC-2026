@@ -30,32 +30,32 @@
   </tr>
 </table>
 
-Kód se nachází ve složce /AOC-2026/ [Obrázek 2](#fig-hiearAOC-2026Folder), kde je poté rozdělen do podložek podle dnů.
+Kód se nachází ve složce `/AOC-2026/` [[Obrázek 2](#fig-hiearAOC-2026Folder)], kde je poté rozdělen do podložek podle dnů.
 
-Hlavní soubor s main funkcí je AOC-2026.c nacházející se v /AOC-2026/.
+Hlavní soubor s main funkcí je `AOC-2026.c` nacházející se v `/AOC-2026/`.
 
-Kód pro jednotlivé dny je ve složkách /AOC-2026/src/days/dayX/. Jejich název je poté den a číslo části ve formátu DayXpX.asm, kde X je číslo.
+Kód pro jednotlivé dny je ve složkách `/AOC-2026/src/days/dayX/`. Jejich název je poté den a číslo části ve formátu `DayXpX.asm`, kde *X* je číslo.
 
-Ve složce /AOC-2026/src/utils/ je poté kód, který není specifický pro konkrétní den, jako například PrintText.asm, který slouží pro vypisování do konzole.
+Ve složce `/AOC-2026/src/utils/` je poté kód, který není specifický pro konkrétní den, jako například `PrintText.asm`, který slouží pro vypisování do konzole.
 
-Data pro jednotlivé úlohy jsou poté v /Inputs/ [Obrázek 1](#fig-hiearRootFolder), kde jsou také roztříděny podle dnů do /Inputs/DayX/. Inputy jsou pojmenovány inputX.[přípona], přičemž číslo 1 se může vztahovat i pro ostatní části úlohy, pokud se input pro ně neměnil.
+Data pro jednotlivé úlohy jsou poté v `/Inputs/` [[Obrázek 1](#fig-hiearRootFolder)], kde jsou také roztříděny podle dnů do `/Inputs/DayX/`. Inputy jsou pojmenovány `inputX.[přípona]`, přičemž číslo 1 se může vztahovat i pro ostatní části úlohy, pokud se input pro ně neměnil.
 
 
 
 ## Den 1
-Úloha spočívala v najití třech nejčastěji nebo nejméně opakovaných trojčlenných ID. Řešením pak byl součin těch tří ID.
+Úloha spočívala v najití třech nejčastěji nebo nejméně opakovaných trojčlenných *ID*. Řešením pak byl součin těch tří *ID*.
 
 ### Část 1
-Najít první tři nejčastěji opakovaná ID a vypočítat jejich součin.
+Najít první tři nejčastěji opakovaná *ID* a vypočítat jejich součin.
 
 #### Princip řešení
-Jelikož všechna ID jsou všechna stejně dlouhá prošel jsem soubor po 4 bajtech (bajt pro každý charakter, 3 pro ID a jeden pro charakter nového řádku).
+Jelikož všechna *ID* jsou všechna stejně dlouhá prošel jsem soubor po 4 bajtech (bajt pro každý charakter, 3 pro *ID* a jeden pro charakter nového řádku).
 
-ID jsem poté ukládal na heap alokovanou na dvojnásobek velikosti inputu + 8 bajtů navíc pro detekci konce. Heap jsem si rozdělil na řádky po 8 bajtech, přičemž v prvních čtyřech bylo zapsáno ID pro identifikaci a zbylé 4 bajty pro počet kolikrát se dané ID objevilo.
+*ID* jsem poté ukládal na heap alokovanou na dvojnásobek velikosti inputu + 8 bajtů navíc pro detekci konce. Heap jsem si rozdělil na řádky po 8 bajtech, přičemž v prvních čtyřech bylo zapsáno *ID* pro identifikaci a zbylé 4 bajty pro počet kolikrát se dané *ID* objevilo.
 
-Po zapsání všech ID a jejich poštu kolikrát se každé objevilo jsem prošel heap od začátku mé struktury a porovnával které ID se objevili nejvíc krát.
+Po zapsání všech *ID* a jejich poštu kolikrát se každé objevilo jsem prošel heap od začátku mé struktury a porovnával, které *ID* se objevili nejvíc krát.
 
-Častost nalezených ID jsem poté vynásobil mezi sebou a výsledek pomocí NumToAscii funkce ze souboru NumAscii.asm a převedl na ascii charaktery, které jsem poté vypsal pomocí funkce PrintText z PrintText.asm
+Častost nalezených *ID* jsem poté vynásobil mezi sebou a výsledek pomocí NumToAscii funkce ze souboru NumAscii.asm a převedl na ascii charaktery, které jsem poté vypsal pomocí funkce PrintText z PrintText.asm
 
 #### Ukázka kódu
 
@@ -69,10 +69,10 @@ Po zapsání všech ID a jejich poštu kolikrát se každé objevilo jsem proše
 </table>
 
 ### Část 2
-Najít první tři nejméně opakovaná ID a vypočítat jejich součin.
+Najít první tři nejméně opakovaná *ID* a vypočítat jejich součin.
 
 #### Princip řešení
-Vzal jsem řešení z Část 1 a jen jsem prakticky zaměnil porovnání větší než za menší než.
+Vzal jsem řešení z [Část 1](#část-1) a jen jsem prakticky zaměnil porovnání větší než za menší než.
 
 #### Ukázka kódu
 <table>
@@ -85,7 +85,7 @@ Vzal jsem řešení z Část 1 a jen jsem prakticky zaměnil porovnání větš�
 </table>
 
 ## Den 2
-Je zde pole vlajek, které se opakují v pořadí ROYGBV. Input je zde program, který nám říká, na jakou vlajku se máme posunout, přičemž posun o jednu vlajku dopředu je jeden krok. Začíná se vždy na R.
+Je zde pole vlajek, které se opakují v pořadí `ROYGBV`. Input je zde *program*, který nám říká, na jakou vlajku se máme posunout, přičemž posun o jednu vlajku dopředu je jeden krok. Začíná se vždy na `R`.
 
 ### Část 1
 Spočítat, kolik podle programu musíme udělat celkově kroků.
@@ -116,11 +116,11 @@ Mám buffer, ve který obsahuje vlajky ve správném pořadí. Přečtu si prvn�
 </table>
 
 ### Část 2
-Přeuspořádat program (input), tak abychom dostali co největší počet kroků. Řešením je tento maximální počet kroků pro náš input.
+Přeuspořádat *program* (input), tak abychom dostali co největší počet kroků. Řešením je tento maximální počet kroků pro náš input.
 
 #### Princip řešení
 Jelikož vlajky, po kterých se pohybujeme jsou ve fixním pořadí, tak víme že největší vzdálenost je, když další vlajka, na kterou máme jít je ta samá jako ta na které stojíme, čímž urazíme 6 kroků (více kroků urazit nejde, jelikož máme jen 6 opakujících se vlajek). Jelikož ale máme v našem programu jen omezené množství od každé vlajky, tak poté co nám daná 6 kroková vlajka dojde je nejvýhodnější ta o 1 blíž k současné, čímž tedy pro první krok získáme jen 5 kroků, 6 kroková cesta ale momentálně nejde, takže to nejlepší možnost.
 
-Jelikož začínáme vždy na vlajce R, tak je nejvýhodnější vzít všechny R vlajky v našem programu a dát je na začátek. Poté je nejvýhodnější ta o 1 zpátky což je V, to nám sice dá na první cestu jen 5 kroků ale pak zase 6. Poté je nejvýhodnější B, G, Y a nakonec O.
+Jelikož začínáme vždy na vlajce `R`, tak je nejvýhodnější vzít všechny `R` vlajky v našem programu a dát je na začátek. Poté je nejvýhodnější ta o 1 zpátky což je `V`, to nám sice dá na první cestu jen 5 kroků ale pak zase 6. Poté je nejvýhodnější `B`, `G`, `Y` a nakonec `O`.
 
-Ve zkratce prostě je seřadíme podle vzdálenosti od R od největší po nejmenší čímž dostaneme **RVBGYO**, takže můj kód jen spočítá kolikrát je tam každá vlajka a pak je zapíše v tomto pořadí. Na konci pak jen zavolám kód z Část 1, abych dostal celkový počet kroků.
+Ve zkratce prostě je seřadíme podle vzdálenosti od `R` od největší po nejmenší čímž dostaneme **`RVBGYO`**, takže můj kód jen spočítá kolikrát je tam každá vlajka a pak je zapíše v tomto pořadí. Na konci pak jen zavolám kód z [Část 1](#část-1-1), abych dostal celkový počet kroků.
