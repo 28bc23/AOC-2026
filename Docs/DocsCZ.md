@@ -8,6 +8,13 @@
   - [Část 2](#část-2)
     - [Princip řešení](#princip-řešení-1)
     - [Ukázka kódu](#ukázka-kódu-1)
+- [Den 2](#den-2)
+  - [Část 1](#část-1-1)
+    - [Princip řešení](#princip-řešení-2)
+    - [Ukázka kódu](#ukázka-kódu-2)
+  - [Část 2](#část-2-1)
+    - [Princip řešení](#princip-řešení-3)
+    - [Ukázka kódu](#ukázka-kódu-3)
   
 ## Orientace v souborech
 <table>
@@ -76,3 +83,44 @@ Vzal jsem řešení z Část 1 a jen jsem prakticky zaměnil porovnání větš�
     </td>
   </tr>
 </table>
+
+## Den 2
+Je zde pole vlajek, které se opakují v pořadí ROYGBV. Input je zde program, který nám říká, na jakou vlajku se máme posunout, přičemž posun o jednu vlajku dopředu je jeden krok. Začíná se vždy na R.
+
+### Část 1
+Spočítat, kolik podle programu musíme udělat celkově kroků.
+
+#### Princip řešení
+Mám buffer, ve který obsahuje vlajky ve správném pořadí. Přečtu si první cílovou vlajku z inputu a postupně procházím dokolečka buffer, zároveň zvýším o 1 počítadlo pro kroky. Pak jen porovnávám, zda se momentální vlajka rovná té cílové. Pokud ano, posunu se na další cílovou vlajku. Toto opakuji, dokud nedorazím na konec inputu.
+<table>
+  <tr>
+    <td align="center" id="fig-Day2p1Diagram">
+      <img src="Images/Day2p1Diagram.jpeg" alt="Obrázek 5 - Diagram logiky programu" width="600" /><br />
+      <i>Obrázek 5 - Diagram logiky programu</i>
+    </td>
+  </tr>
+</table>
+
+#### Ukázka kódu
+<table>
+  <tr>
+    <td align="center" id="fig-Day2p1Shift">
+      <img src="Images/Day2p1-shifting.png" alt="Obrázek 6 - Počítání kroků a kontrola, zda je cíl" width="600" /><br />
+      <i>Obrázek 6 - Počítání kroků a kontrola, zda je cíl</i>
+    </td>
+    <td align="center" id="fig-Day2p1Goal">
+      <img src="Images/Day2p1-goal.png" alt="Obrázek 7 - Nastavení nového cíle, kontrola konce" width="600" /><br />
+      <i>Obrázek 7 - Nastavení nového cíle, kontrola konce</i>
+    </td>
+  </tr>
+</table>
+
+### Část 2
+Přeuspořádat program (input), tak abychom dostali co největší počet kroků. Řešením je tento maximální počet kroků pro náš input.
+
+#### Princip řešení
+Jelikož vlajky, po kterých se pohybujeme jsou ve fixním pořadí, tak víme že největší vzdálenost je, když další vlajka, na kterou máme jít je ta samá jako ta na které stojíme, čímž urazíme 6 kroků (více kroků urazit nejde, jelikož máme jen 6 opakujících se vlajek). Jelikož ale máme v našem programu jen omezené množství od každé vlajky, tak poté co nám daná 6 kroková vlajka dojde je nejvýhodnější ta o 1 blíž k současné, čímž tedy pro první krok získáme jen 5 kroků, 6 kroková cesta ale momentálně nejde, takže to nejlepší možnost.
+
+Jelikož začínáme vždy na vlajce R, tak je nejvýhodnější vzít všechny R vlajky v našem programu a dát je na začátek. Poté je nejvýhodnější ta o 1 zpátky což je V, to nám sice dá na první cestu jen 5 kroků ale pak zase 6. Poté je nejvýhodnější B, G, Y a nakonec O.
+
+Ve zkratce prostě je seřadíme podle vzdálenosti od R od největší po nejmenší čímž dostaneme **RVBGYO**, takže můj kód jen spočítá kolikrát je tam každá vlajka a pak je zapíše v tomto pořadí. Na konci pak jen zavolám kód z Část 1, abych dostal celkový počet kroků.
