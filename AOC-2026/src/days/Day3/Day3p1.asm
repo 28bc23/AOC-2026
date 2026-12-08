@@ -83,7 +83,16 @@ start:
 loop:
   inc r11
 
-  cmp r11, 
+  mov rax,[heapPointer]
+  add rax,[bytesLoaded]
+  cmp r11, rax
+  jae end
+
+  cmp [r11],13
+  je loop
+
+  cmp [r11],10
+  je loop
 
   cmp [r11],'#'
   je checkTreeSquares
@@ -151,6 +160,13 @@ squareLoop:
 
   inc r10
   jmp squareLoop
+
+end:
+  mov rcx,r10
+  call NumToAscii
+
+  mov rcx, rax
+  call PrintText
 
 	mov rcx, [rel heapHandle]
 	xor rdx,rdx
