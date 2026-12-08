@@ -10,7 +10,7 @@ extern GetFileSizeEx
 extern CloseHandle
 
 
-global Day2p1
+global Day3p1
 
 section .data
 	newLine db 10
@@ -27,7 +27,7 @@ section .bss
 
 section .text
 
-Day2p1:
+Day3p1:
 	sub rsp, 40
 
 	; OpenFile call - getting file handle
@@ -78,13 +78,13 @@ sideLenLoop:
 start:
   mov r11,[rel heapPointer] ; index x
   dec r11
-  mov r9 [rel heapPointer] ; lineStart
+  mov r9, [rel heapPointer] ; lineStart
   xor r10,r10 ; counter
 loop:
   inc r11
 
-  mov rax,[heapPointer]
-  add rax,[bytesLoaded]
+  mov rax,[rel heapPointer]
+  add rax,[rel bytesLoaded]
   cmp r11, rax
   jae end
 
