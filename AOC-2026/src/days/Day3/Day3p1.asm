@@ -88,6 +88,10 @@ start:
   mov eax,[rel bytesLoaded]
   add rax,[rel heapPointer]
   mov [rel heapEndPointer],rax
+
+  ; end of line
+  mov eax,[rel sideLen]
+  lea rbx,[r9 + rax]
 loop:
   inc r11
 
@@ -111,14 +115,14 @@ moveToNewLine:
   add r9,rax
   mov r11,r9
   dec r11
-  jmp loop
-
-checkTreeSquares:
-  xor r8,r8 ; offset (square side len)
 
   ; end of line
   mov eax,[rel sideLen]
   lea rbx,[r9 + rax]
+  jmp loop
+
+checkTreeSquares:
+  xor r8,r8 ; offset (square side len)
   
 squareLoop:
   inc r8
