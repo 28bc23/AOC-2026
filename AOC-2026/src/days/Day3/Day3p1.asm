@@ -95,18 +95,12 @@ loop:
   cmp r11, [rel heapEndPointer]
   jae end
 
-  cmp [r11],13
-  je loop
-
-  cmp [r11],10
-  je loop
-
   cmp [r11],'#'
   je checkTreeSquares
   
   ; Check if we are at end of the line
   mov edx, [rel sideLen]
-  lea rcx,[r9 + rdx - 1]
+  lea rcx,[r9 + rdx]
   cmp r11,rcx
   jae moveToNewLine
 
@@ -124,10 +118,7 @@ checkTreeSquares:
 
   ; end of line
   mov eax,[rel sideLen]
-  lea rbx,[r9 + rax - 1]
-
-  mov eax,[rel sideLen]
-  lea rbx,[r9 + rax - 1]
+  lea rbx,[r9 + rax]
   
 squareLoop:
   inc r8
