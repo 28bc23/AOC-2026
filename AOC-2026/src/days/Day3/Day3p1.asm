@@ -21,14 +21,17 @@ section .bss
 	fileSize resq 1
 	heapHandle resq 1
 	heapPointer resq 1
+	heapEndPointer resq 1
 	bytesLoaded resd 1
-  sideLen resd 1
-  heapSideLen resd 1
+	sideLen resd 1
+	heapSideLen resd 1
 
 section .text
 
 Day3p1:
-	sub rsp, 40
+	sub rsp, 48
+
+	push rbx
 
 	; OpenFile call - getting file handle
 	lea rdx, [rel ofstruct]
@@ -60,17 +63,18 @@ Day3p1:
 	mov qword [rsp + 32], 0
 	call ReadFile
 
-mov r11,[rel heapPointer]
+	mov r11,[rel heapPointer]
 sideLenLoop:
   inc [rel heapSideLen]
-
-  cmp [r11],13 ; \r
-  je start
 
   cmp [r11],10 ; \n
   je start
 
   inc r11
+
+  cmp [r11],13 ; \r
+  je sideLenLoop
+
   inc [rel sideLen]
 
   jmp sideLenLoop
@@ -80,12 +84,15 @@ start:
   dec r11
   mov r9, [rel heapPointer] ; lineStart
   xor r10,r10 ; counter
-loop:
-  inc r11
 
   mov eax,[rel bytesLoaded]
   add rax,[rel heapPointer]
-  cmp r11, rax
+  mov [rel heapEndPointer],rax
+loop:
+  inc r11
+
+
+  cmp r11, [rel heapEndPointer]
   jae end
 
   cmp [r11],13
@@ -100,7 +107,7 @@ loop:
   ; Check if we are at end of the line
   mov edx, [rel sideLen]
   lea rcx,[r9 + rdx - 1]
-  cmp r11,r9
+  cmp r11,rcx
   jae moveToNewLine
 
   jmp loop
@@ -114,16 +121,22 @@ moveToNewLine:
 
 checkTreeSquares:
   xor r8,r8 ; offset (square side len)
+
+  ; end of line
+  mov eax,[rel sideLen]
+  lea rbx,[r9 + rax - 1]
+
+  mov eax,[rel sideLen]
+  lea rbx,[r9 + rax - 1]
   
 squareLoop:
   inc r8
+
   ; check right
 
   ; check if overflow
   lea rcx,[r11 + r8]
-  mov eax, [rel sideLen]
-  lea rdx,[r9 + rax - 1]
-  cmp rcx, rdx
+  cmp rcx, rbx
   jae loop
 
   cmp [rcx],'#'
@@ -136,9 +149,7 @@ squareLoop:
   mov eax, [rel heapSideLen]
   mul r8
   lea rcx, [r11 + rax]
-  mov eax,[rel sideLen]
-  lea rdx,[r9 + rax - 1]
-  cmp rcx, rdx
+  cmp rcx, [rel heapEndPointer]
   jae loop
 
   cmp [rcx],'#'
@@ -146,17 +157,12 @@ squareLoop:
 
   ; Check diagonal
 
-  ; check if overflow
   mov eax, [rel heapSideLen]
   mul r8
   add rax,r8
   lea rcx, [r11 + rax]
-  mov eax,[rel sideLen]
-  lea rdx,[r9 + rax - 1]
-  cmp rcx, rdx
-  jae loop
 
-  cmp rcx,'#'
+  cmp [rcx],'#'
   jne squareLoop
 
   inc r10
@@ -177,5 +183,7 @@ end:
 	mov rcx, [rel fileHandle]
 	call CloseHandle
 
-	add rsp,40 
+	pop rbx
+
+	add rsp,48
 	ret
