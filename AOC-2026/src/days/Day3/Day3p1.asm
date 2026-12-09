@@ -106,7 +106,8 @@ loop:
   jmp loop
 
 moveToNewLine:
-  add r9d,[rel heapSideLen]
+  mov eax,[rel heapSideLen]
+  add r9,rax
   mov r11,r9
   dec r11
   jmp loop
