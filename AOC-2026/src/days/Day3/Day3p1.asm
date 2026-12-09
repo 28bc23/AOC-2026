@@ -83,8 +83,8 @@ start:
 loop:
   inc r11
 
-  mov rax,[rel heapPointer]
-  add rax,[rel bytesLoaded]
+  mov eax,[rel bytesLoaded]
+  add rax,[rel heapPointer]
   cmp r11, rax
   jae end
 
@@ -98,7 +98,7 @@ loop:
   je checkTreeSquares
   
   ; Check if we are at end of the line
-  mov rdx, [rel sideLen]
+  mov edx, [rel sideLen]
   lea rcx,[r9 + rdx - 1]
   cmp r11,r9
   jae moveToNewLine
@@ -106,7 +106,7 @@ loop:
   jmp loop
 
 moveToNewLine:
-  add r9,[rel heapSideLen]
+  add r9d,[rel heapSideLen]
   mov r11,r9
   dec r11
   jmp loop
@@ -120,7 +120,7 @@ squareLoop:
 
   ; check if overflow
   lea rcx,[r11 + r8]
-  mov rax, [rel sideLen]
+  mov eax, [rel sideLen]
   lea rdx,[r9 + rax - 1]
   cmp rcx, rdx
   jae loop
@@ -132,10 +132,10 @@ squareLoop:
   ; Check down 
 
   ; check if overflow
-  mov rax, [rel heapSideLen]
+  mov eax, [rel heapSideLen]
   mul r8
   lea rcx, [r11 + rax]
-  mov rax,[rel sideLen]
+  mov eax,[rel sideLen]
   lea rdx,[r9 + rax - 1]
   cmp rcx, rdx
   jae loop
@@ -146,11 +146,11 @@ squareLoop:
   ; Check diagonal
 
   ; check if overflow
-  mov rax, [rel heapSideLen]
+  mov eax, [rel heapSideLen]
   mul r8
   add rax,r8
   lea rcx, [r11 + rax]
-  mov rax,[rel sideLen]
+  mov eax,[rel sideLen]
   lea rdx,[r9 + rax - 1]
   cmp rcx, rdx
   jae loop
