@@ -32,6 +32,8 @@ Day3p2:
 	sub rsp, 48
 
 	push rbx
+	push r12
+	push r13
 
 	; OpenFile call - getting file handle
 	lea rdx, [rel ofstruct]
@@ -135,7 +137,7 @@ squareLoop:
 	jae loop
 
 	cmp [rcx],'#'
-	jne squareLoop
+	jne startRotatedSquares
 
 
 	; Check down 
@@ -148,7 +150,7 @@ squareLoop:
 	jae loop
 
 	cmp [rcx],'#'
-	jne squareLoop
+	jne startRotatedSquares
 
 	; Check diagonal
 
@@ -158,10 +160,60 @@ squareLoop:
 	lea rcx, [r11 + rax]
 
 	cmp [rcx],'#'
-	jne squareLoop
+	jne startRotatedSquares
 
 	inc r10
-	jmp squareLoop
+
+startRotatedSquares:
+	xor r12, r12
+
+rotatedSquares:
+	inc r12
+
+	; Check overflow down
+	mov eax, [rel heapSideLen]
+	mul r12
+	lea rcx, [r11 + r8]
+	add rcx, rax
+	lea r13, [r9 + rax]
+	cmp rcx, [rel heapEndPointer]
+	jae squareLoop
+
+	cmp [rcx],'#'
+	jne rotatedSquares
+
+	; Check overflow left down
+	mov eax, [rel heapSideLen]
+	mul r8
+	lea rcx, [rcx + rax]
+	sub rcx, r12
+	add r13,rax
+	cmp r13, rcx
+	ja squareLoop
+	cmp rcx, [rel heapEndPointer]
+	jae squareLoop
+
+	cmp [rcx],'#'
+	jne rotatedSquares
+
+	; Check overflow up left
+	mov eax, [rel heapSideLen]
+	mul r12
+	lea rcx, [rcx]
+	sub rcx, r8
+	sub rcx, rax
+	sub r13,rax
+	cmp [rel heapPointer], rcx
+	ja squareLoop
+	cmp r13, rcx
+	ja squareLoop
+
+	cmp [rcx],'#'
+	jne rotatedSquares
+
+	inc r10
+
+	jmp rotatedSquares
 
 end:
 	mov rcx,r10
@@ -182,6 +234,8 @@ end:
 	mov rcx, [rel fileHandle]
 	call CloseHandle
 
+	pop r13
+	pop r12
 	pop rbx
 
 	add rsp,48
