@@ -44,5 +44,8 @@
     <None Include="src\days\Day3\Day3p1.asm">
       <Filter>Zdrojové soubory</Filter>
     </None>
+    <None Include="src\days\Day3\Day3p2.asm">
+      <Filter>Zdrojové soubory</Filter>
+    </None>
   </ItemGroup>
 </Project>
