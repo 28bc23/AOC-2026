@@ -65,110 +65,114 @@ Day3p1:
 
 	mov r11,[rel heapPointer]
 sideLenLoop:
-  inc [rel heapSideLen]
+	inc [rel heapSideLen]
 
-  cmp [r11],10 ; \n
-  je start
+	cmp [r11],10 ; \n
+	je start
 
-  inc r11
+	inc r11
 
-  cmp [r11],13 ; \r
-  je sideLenLoop
+	cmp [r11],13 ; \r
+	je sideLenLoop
 
-  inc [rel sideLen]
+	inc [rel sideLen]
 
-  jmp sideLenLoop
+	jmp sideLenLoop
 
 start:
-  mov r11,[rel heapPointer] ; index x
-  dec r11
-  mov r9, [rel heapPointer] ; lineStart
-  xor r10,r10 ; counter
+	mov r11,[rel heapPointer] ; index x
+	dec r11
+	mov r9, [rel heapPointer] ; lineStart
+	xor r10,r10 ; counter
 
-  mov eax,[rel bytesLoaded]
-  add rax,[rel heapPointer]
-  mov [rel heapEndPointer],rax
+	mov eax,[rel bytesLoaded]
+	add rax,[rel heapPointer]
+	mov [rel heapEndPointer],rax
 
-  ; end of line
-  mov eax,[rel sideLen]
-  lea rbx,[r9 + rax]
+	; end of line
+	mov eax,[rel sideLen]
+	lea rbx,[r9 + rax]
 loop:
-  inc r11
+	inc r11
 
 
-  cmp r11, [rel heapEndPointer]
-  jae end
+	cmp r11, [rel heapEndPointer]
+	jae end
 
-  cmp [r11],'#'
-  je checkTreeSquares
+	cmp [r11],'#'
+	je checkTreeSquares
   
-  ; Check if we are at end of the line
-  mov edx, [rel sideLen]
-  lea rcx,[r9 + rdx]
-  cmp r11,rcx
-  jae moveToNewLine
+	; Check if we are at end of the line
+	mov edx, [rel sideLen]
+	lea rcx,[r9 + rdx]
+	cmp r11,rcx
+	jae moveToNewLine
 
-  jmp loop
+	jmp loop
 
 moveToNewLine:
-  mov eax,[rel heapSideLen]
-  add r9,rax
-  mov r11,r9
-  dec r11
+	mov eax,[rel heapSideLen]
+	add r9,rax
+	mov r11,r9
+	dec r11
 
-  ; end of line
-  mov eax,[rel sideLen]
-  lea rbx,[r9 + rax]
-  jmp loop
+	; end of line
+	mov eax,[rel sideLen]
+	lea rbx,[r9 + rax]
+	jmp loop
 
 checkTreeSquares:
-  xor r8,r8 ; offset (square side len)
+	xor r8,r8 ; offset (square side len)
   
 squareLoop:
-  inc r8
+	inc r8
 
-  ; check right
+	; check right
 
-  ; check if overflow
-  lea rcx,[r11 + r8]
-  cmp rcx, rbx
-  jae loop
+	; check if overflow
+	lea rcx,[r11 + r8]
+	cmp rcx, rbx
+	jae loop
 
-  cmp [rcx],'#'
-  jne squareLoop
+	cmp [rcx],'#'
+	jne squareLoop
 
 
-  ; Check down 
+	; Check down 
 
-  ; check if overflow
-  mov eax, [rel heapSideLen]
-  mul r8
-  lea rcx, [r11 + rax]
-  cmp rcx, [rel heapEndPointer]
-  jae loop
+	; check if overflow
+	mov eax, [rel heapSideLen]
+	mul r8
+	lea rcx, [r11 + rax]
+	cmp rcx, [rel heapEndPointer]
+	jae loop
 
-  cmp [rcx],'#'
-  jne squareLoop
+	cmp [rcx],'#'
+	jne squareLoop
 
-  ; Check diagonal
+	; Check diagonal
 
-  mov eax, [rel heapSideLen]
-  mul r8
-  add rax,r8
-  lea rcx, [r11 + rax]
+	mov eax, [rel heapSideLen]
+	mul r8
+	add rax,r8
+	lea rcx, [r11 + rax]
 
-  cmp [rcx],'#'
-  jne squareLoop
+	cmp [rcx],'#'
+	jne squareLoop
 
-  inc r10
-  jmp squareLoop
+	inc r10
+	jmp squareLoop
 
 end:
-  mov rcx,r10
-  call NumToAscii
+	mov rcx,r10
+	call NumToAscii
 
-  mov rcx, rax
-  call PrintText
+	mov rcx, rax
+	call PrintText
+
+	mov rcx, newLine
+	mov rdx,1
+	call PrintText
 
 	mov rcx, [rel heapHandle]
 	xor rdx,rdx
