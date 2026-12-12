@@ -180,8 +180,8 @@ Pro nalezení natočeného čtverce stromů jsem použil odkrokování podle str
 <table>
   <tr>
     <td align="center" id="fig-Day3p2Diagram">
-      <img src="Images/Day3p2Diagram.jpeg" alt="Obrázek 12 - Diagram pro loop pro hledání natočených stromových čtverců" width="600" /><br />
-      <i>Obrázek 12 - Diagram pro loop pro hledání natočených stromových čtverců</i>
+      <img src="Images/Day3p2Diagram.jpeg" alt="Obrázek 12 - Diagram pro loop pro hledání natočených stromových čtverců (kód se mírně liší)" width="600" /><br />
+      <i>Obrázek 12 - Diagram pro loop pro hledání natočených stromových čtverců (kód se mírně liší)</i>
     </td>
   </tr>
 </table>
