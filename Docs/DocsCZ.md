@@ -14,6 +14,12 @@
     - [Ukázka kódu](#ukázka-kódu-2)
   - [Část 2](#část-2-1)
     - [Princip řešení](#princip-řešení-3)
+- [Den 3](#den-3)
+  - [Část 1](#část-1-2)
+    - [Princip řešení](#princip-řešení-4)
+  - [Část 2](#část-2-2)
+    - [Princip řešení](#princip-řešení-5)
+    - [Ukázka a poznámky ke kódu](#ukázka-a-poznámky-ke-kódu)
   
 ## Orientace v souborech
 <table>
@@ -123,3 +129,70 @@ Jelikož vlajky, po kterých se pohybujeme jsou ve fixním pořadí, tak víme �
 Jelikož začínáme vždy na vlajce `R`, tak je nejvýhodnější vzít všechny `R` vlajky v našem programu a dát je na začátek. Poté je nejvýhodnější ta o 1 zpátky což je `V`, to nám sice dá na první cestu jen 5 kroků ale pak zase 6. Poté je nejvýhodnější `B`, `G`, `Y` a nakonec `O`.
 
 Ve zkratce prostě je seřadíme podle vzdálenosti od `R` od největší po nejmenší čímž dostaneme **`RVBGYO`**, takže můj kód jen spočítá kolikrát je tam každá vlajka a pak je zapíše v tomto pořadí. Na konci pak jen zavolám kód z [Část 1](#část-1-1), abych dostal celkový počet kroků.
+
+
+## Den 3
+Zjistit počet stromů (hashtagů) tvořících čtverec.
+### Část 1
+Zjistit počet stromů, které tvoří nenatočený čtverec.
+<table>
+  <tr>
+    <td align="center" id="fig-Day3p1TreeSquare">
+      <img src="Images/NotRotatedTreeSquareImg.png" alt="Obrázek 8 - Ukázka nenatočeného čtverce stromů" width="180" /><br />
+      <i>Obrázek 8 - Ukázka nenatočeného čtverce stromů</i>
+    </td>
+  </tr>
+</table>
+
+#### Princip řešení
+Projít každé políčko gridu, pokud se na políčku nachází strom zkontrolovat políčka pod ním, vpravo od něj a šikmo doprava dolu, pro stranu `a+1`, kde *a* je strana předchozího čtverce, dokud strana *a* nepřeteče mimo grid. (a začíná na 0, v kodu je reprezentováno registrem `r8`)
+<table>
+  <tr>
+    <td align="center" id="fig-Day3p1Diagram">
+      <img src="Images/Day3p1Diagram.jpeg" alt="Obrázek 9 - diagram programu Day3p1 (kód se mírně liší)" width="600" /><br />
+      <i>Obrázek 9 - diagram programu Day3p1 (kód se mírně liší)</i>
+    </td>
+  </tr>
+</table>
+
+### Část 2
+K počtu čtverců z [Část 1](#část-1-2) se nyní počítají i natočené čtverce stromů.
+<table>
+  <tr>
+    <td align="center" id="fig-Day3p2TreeSquareRotated">
+      <img src="Images/RotatedTreeSquareImg.png" alt="Obrázek 10 - Ukázka natočeného čtverce stromů" width="180" /><br />
+      <i>Obrázek 10 - Ukázka natočeného čtverce stromů</i>
+    </td>
+  </tr>
+</table>
+
+#### Princip řešení
+Pro nalezení natočeného čtverce stromů jsem použil odkrokování podle stran pravoúhlého trojúhelníku, kde strana *a* z [Část 1](#část-1-2) nyní představuje délku odvěsny ležící na relativní ose *X* (horizontální) a přidal jsem další neznámou stranu *b* (registr `r12`), která reprezentuje délku odvěsny ležící na relativní ose *Y* (vertikální). Pro každou stranu *a* se *b* zvyšuje o 1 a kontroluje se, zda nenašla natočený čtverec, dokud přepona trojúhelníku nevyteče z gridu.
+<table>
+  <tr>
+    <td align="center" id="fig-Day3p2TreeSquareRotatedTriangle">
+      <img src="Images/RotatedTreeSquareTriangleImg.png" alt="Obrázek 11 - Ukázka trojúhelníků v gridu stromů" width="200" /><br />
+      <i>Obrázek 11 - Ukázka trojúhelníků v gridu stromů</i>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" id="fig-Day3p2Diagram">
+      <img src="Images/Day3p2Diagram.jpeg" alt="Obrázek 12 - Diagram pro loop pro hledání natočených stromových čtverců" width="600" /><br />
+      <i>Obrázek 12 - Diagram pro loop pro hledání natočených stromových čtverců</i>
+    </td>
+  </tr>
+</table>
+
+#### Ukázka a poznámky ke kódu
+Teoreticky jsem mohl začít pracovat s `r12` už na 0 a přepsat starý kód pro hledání nenatočených čtverců do této nové loop, aby bylo vše pohromadě a přehlednější, ale nechtělo se mi to dělat.
+<table>
+  <tr>
+    <td align="center" id="fig-Day3p2NewCode">
+      <img src="Images/KodForFindingRotatedSquaresOfTreesDay3p2.png" alt="Obrázek 13 - Ukázka nového kódu pro Den 3 část 2" width="600" /><br />
+      <i>Obrázek 13 - Ukázka nového kódu pro Den 3 část 2</i>
+    </td>
+  </tr>
+</table>
